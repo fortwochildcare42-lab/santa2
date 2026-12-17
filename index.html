@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Dear Santa カードをつくろう</title>
+<meta name="claude:search" content="A Christmas letter writing lesson and vocabulary game for young English learners. Students build sentences from frames and typed endings: self-introduction, past-tense memories, wishes with because, next-year goals, a question for Santa, a drawing, and a thank-you. Includes hints, read-aloud, and a festive card. Made for iPad and Zoom.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fff7ee;--ink:#3a2a2a;--panel:#fff;--red:#d8322f;--green:#1f7a4d;--line:#f0d9c8;--chip:#fff;--soft:#fdecea;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#241a1a;--ink:#f6ebe3;--panel:#33262a;--line:#5a4347;--chip:#3d2e32;--soft:#4a2f33}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Fredoka","Hiragino Maru Gothic ProN","Hiragino Sans",system-ui,sans-serif;font-size:18px}
+.wrap{max-width:900px;margin:0 auto;padding:12px 16px 40px}
+h1{font-size:24px;margin:4px 0 8px;color:var(--red);text-align:center}
+.bar{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:8px;font-size:17px}
+.bar button{font:inherit;font-size:15px;padding:6px 14px;border-radius:20px;border:2px solid var(--line);background:var(--chip);color:var(--ink)}
+.dots{display:flex;gap:5px;margin-bottom:10px}
+.dot{flex:1;text-align:center;font-size:12px;border-radius:8px;background:var(--line);padding:3px 0;opacity:.8}
+.dot.on{background:var(--green);color:#fff}.dot.now{background:var(--red);color:#fff;opacity:1}
+.panel{background:var(--panel);border:3px dashed var(--line);border-radius:22px;padding:18px}
+h2{margin:0 0 4px;font-size:22px}
+.hint{margin:0 0 12px;font-size:15px;opacity:.75}
+.fb{border-top:2px dotted var(--line);padding:10px 0}
+.lbl{font-weight:700;font-size:17px}.lbl small{font-weight:400;opacity:.7;margin-left:6px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{font:inherit;font-size:18px;min-height:48px;padding:6px 14px;border-radius:24px;border:3px solid var(--line);background:var(--chip);color:var(--ink);cursor:pointer;text-align:left}
+.chip small{display:block;font-size:12px;opacity:.7}
+.chip.on{border-color:var(--green);background:var(--green);color:#fff}
+input[type=text]{font:inherit;font-size:21px;padding:10px 14px;border-radius:14px;border:3px solid var(--line);background:var(--chip);color:var(--ink);width:100%}
+.sent{background:var(--soft);border-radius:14px;padding:8px 14px;font-size:20px;margin-top:8px;min-height:44px}
+.sent.ok{outline:3px solid var(--green)}
+.ex{font-size:15px;background:#fff6c9;color:#4a3b00;border-radius:12px;padding:8px 12px;margin-top:6px}
+.sm{font:inherit;font-size:14px;padding:4px 12px;border-radius:16px;border:2px solid var(--line);background:var(--chip);color:var(--ink);margin-left:8px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+.btn{font:inherit;font-size:20px;font-weight:700;min-height:54px;padding:10px 26px;border:0;border-radius:30px;background:var(--red);color:#fff;cursor:pointer}
+.btn.alt{background:var(--chip);color:var(--ink);border:3px solid var(--line)}
+.btn[disabled]{opacity:.35}
+.tab.done::after{content:" ✓"}
+.cvbox{border:4px solid var(--green);border-radius:18px;overflow:hidden;background:#fff;line-height:0}
+.cvbox canvas{width:100%;height:auto;touch-action:none}
+.tool{width:44px;height:44px;border-radius:50%;border:4px solid var(--line);cursor:pointer;padding:0;font-size:22px;background:var(--chip);line-height:1}
+.tool.on{border-color:var(--ink);transform:scale(1.12)}
+.card{background:repeating-linear-gradient(45deg,#d8322f 0 14px,#fff 14px 28px,#1f7a4d 28px 42px,#fff 42px 56px);padding:14px;border-radius:10px;color:#2b2020}
+.inner{background:#fffdf8;border-radius:4px;padding:16px 22px 18px;line-height:1.55}
+.dear{font-size:46px;font-weight:700;color:#d8322f;line-height:1;display:flex;justify-content:space-between;align-items:center}
+.inner p{margin:7px 0;font-size:19px}
+.two{display:flex;gap:16px}.two>div:first-child{flex:1.2}
+.pic{flex:1;border:3px solid #1f7a4d;border-radius:14px;padding:6px;text-align:center;font-size:15px}
+.pic img{width:100%;border-radius:8px;display:block;margin-bottom:4px}
+.chk li{margin:4px 0;font-size:16px}
+@media (max-width:640px){.two{flex-direction:column}.dear{font-size:34px}}
+@media print{body{background:#fff}.nonprint{display:none!important}.wrap{padding:0}.card{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1 class="nonprint">🎅 Dear Santa カードをつくろう</h1>
+<div class="dots nonprint" id="dots"></div>
+<div id="app"></div>
+</div>
+<script>
+var F={name:{tx:''},place:{tx:''}};
+var S={step:0,age:'',wi:0,close:'',ex:{},pen:'#d8322f',tool:'pen',stamp:'⭐',w:[{i:'',r:''},{i:'',r:''},{i:'',r:''}],img:null};
+var FR={hobby:['My hobby is','I like','I am good at'],y1:['This year, I enjoyed','This year, I practiced','This year, I learned how to','This year, I went to','This year, I made'],y2:['I also','My best memory is','I was happy when I','I was surprised that'],pr:['I am proud that I','I tried hard to','I never gave up when I'],pr2:['I was kind to','I helped','I was brave when I'],nx:['Next year, I want to','Next year, I will try to','I hope that I can'],q:['How do','Where do','What do','Why do','Is it true that'],cap:['This is','Here is','I drew'],th:['Thank you for','Thank you so much for','I am thankful for'],food:['My favorite food is','My favorite color is','My favorite animal is'],y3:['In summer, I','In winter, I','On weekends, I'],q2:['Do you','Can you','What is','Where is'],ps:['P.S. I will leave','P.S. Please say hello to','P.S. I hope you like']};
+var D={age:['','','',''],name:['My name is','Taro','','名前'],place:['I live in','Yokkaichi, Japan','','住んでいるところ'],hobby:['','playing soccer','I like playing soccer.','しゅみ（〜ing をつかおう）'],
+y1:['','a school trip to Kyoto','This year, I enjoyed the sports day. / This year, I went to Osaka.','今年したこと（過去形：enjoyed, practiced, went, made）'],
+y2:['','I played with my friends','My best memory is the school trip. / I was happy when I won the game.','もうひとつ。思い出や気もち'],
+pr:['','I practiced the piano every day','I tried hard to study English.','がんばったこと・ほこりに思うこと'],
+pr2:['','my little brother','I helped my mom cook dinner. / I was kind to my friends.','やさしくしたこと（ふたつめ・なくてもOK）'],
+nx:['','study English harder','Next year, I want to speak English well.','来年の目標'],
+q:['','your reindeer fly','How do your reindeer fly? / Where do you live?','サンタさんへのしつもん（文のおわりに ? がつくよ）'],
+cap:['','my family and a Christmas tree','This is my family.','えのせつめい'],
+th:['','visiting children around the world','Thank you for bringing presents.','サンタさんへのお礼'],food:['','pizza','My favorite food is pizza. / My favorite animal is a dog.','すきなもの（たべもの・いろ・どうぶつ）'],y3:['','went swimming with my family','In summer, I went swimming. / On weekends, I play soccer.','きせつや休みの日のこと'],q2:['','like cookies','Do you like cookies? / Where is your house?','もうひとつしつもん'],ps:['','cookies and milk for you','P.S. I will leave cookies and milk. / P.S. Please say hello to your reindeer.','おまけの一言（P.S.）']};
+var OPT={pr2:1,food:1,y3:1,q2:1,ps:1};
+var END={q:'?',q2:'?'};
+var ST=[['じこしょうかい',3,['name','age','place','hobby','food']],['今年のこと',5,['y1','y2','y3']],['ほこり・やさしさ',3,['pr','pr2']],['ほしいもの',7,[]],['来年としつもん',4,['nx','q','q2']],['え',3,['cap']],['かんせい',5,['th','ps']],['おたのしみゲーム',0,[]]];
+var WISH=[['🧸','a teddy bear'],['🤖','a robot'],['🚲','a new bike'],['⚽','a soccer ball'],['🎮','a video game'],['📚','a book'],['🎧','headphones'],['🐶','a puppy'],['🧩','a puzzle'],['🎨','a paint set'],['🎸','a guitar'],['⌚','a watch']];
+var RS=['it is fun','I can use it every day','I want to play with my family','my old one is broken','I want to learn something new','I need it for my hobby','it is cute'];
+var CLOSE=['Merry Christmas!','Happy New Year!','Have a wonderful Christmas!'];
+Object.keys(FR).forEach(function(k){F[k]={fr:FR[k][0],tx:''}});F.age={tx:''};
+var cv=document.createElement('canvas');cv.width=640;cv.height=440;
+var cx=cv.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,640,440);cx.lineCap='round';cx.lineJoin='round';
+var hist=[],drawing=false,last=null;
+function snap(){try{hist.push(cx.getImageData(0,0,640,440));if(hist.length>25)hist.shift()}catch(e){}}
+function pos(e){var r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*640/r.width,y:(e.clientY-r.top)*440/r.height}}
+cv.addEventListener('pointerdown',function(e){e.preventDefault();var p=pos(e);snap();
+ if(S.tool==='stamp'){cx.font='56px serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(S.stamp,p.x,p.y);return}
+ drawing=true;last=p;cx.strokeStyle=S.pen;cx.lineWidth=S.pen==='#ffffff'?30:8;cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(p.x+.1,p.y);cx.stroke();try{cv.setPointerCapture(e.pointerId)}catch(x){}});
+cv.addEventListener('pointermove',function(e){if(!drawing)return;e.preventDefault();var p=pos(e);cx.beginPath();cx.moveTo(last.x,last.y);cx.lineTo(p.x,p.y);cx.stroke();last=p});
+['pointerup','pointercancel'].forEach(function(n){cv.addEventListener(n,function(){drawing=false})});
+
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function clean(t){return t.trim().replace(/[.!?]+$/,'')}
+function sen(k){var f=F[k];if(!f.tx.trim())return '';var s=(f.fr?f.fr+' ':'')+clean(f.tx);return s+(END[k]||'.')}
+function wsen(i){var w=S.w[i];return w.i.trim()&&w.r.trim()?'I would like '+clean(w.i)+' because '+clean(w.r)+'.':''}
+function chip(a,v,label,on,sub){return '<button class="chip'+(on?' on':'')+'" data-a="'+a+'" data-v="'+esc(v)+'">'+label+(sub?'<small>'+sub+'</small>':'')+'</button>'}
+function say(t){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
+function field(k){
+ var d=D[k],h='<div class="fb"><div class="lbl">'+d[3]+(OPT[k]?'<small>（なくてもOK）</small>':'')+'</div>';
+ if(k==='age'){h='<div class="fb"><div class="lbl">I am … years old.<small>年れい</small></div><div class="row">';for(var i=6;i<=13;i++)h+=chip('age',i,i,S.age==i);return h+'</div><input type="text" data-k="age" placeholder="ほかの数字はここにうつ" value="'+esc(S.age)+'" inputmode="numeric" autocomplete="off"></div>'}
+ if(k==='name'||k==='place'){return h+'<div class="row" style="align-items:center"><span style="font-size:20px">'+d[0]+'</span></div><input type="text" data-k="'+k+'" placeholder="'+d[1]+'" value="'+esc(F[k].tx)+'" autocomplete="off"></div>'}
+ h+='<div class="row">'+FR[k].map(function(f){return chip('fr:'+k,f,f,F[k].fr===f)}).join('')+'</div>';
+ h+='<input type="text" data-k="'+k+'" placeholder="'+D[k][1]+'" value="'+esc(F[k].tx)+'" autocomplete="off" autocapitalize="off">';
+ h+='<div class="sent" id="pv-'+k+'">'+esc(sen(k))+'</div>';
+ h+='<button class="sm" data-a="ex" data-v="'+k+'">💡 れい</button><button class="sm" data-a="sayf" data-v="'+k+'">🔊 きく</button>'+(S.ex[k]?'<div class="ex">'+esc(D[k][2])+'</div>':'');
+ return h+'</div>';
+}
+function wishUI(){
+ var h='<div class="row">',w=S.w[S.wi],i;
+ for(i=0;i<3;i++)h+='<button class="chip tab'+(S.wi===i?' on':'')+(wsen(i)?' done':'')+'" data-a="wi" data-v="'+i+'">Wish '+(i+1)+(i===2?'（OK なくても）':'')+'</button>';
+ h+='</div><div class="lbl">I would like …<small>ほしいもの（えらぶか、じぶんで英語でうつ）</small></div><div class="row">';
+ WISH.forEach(function(x){h+=chip('wit',x[1],x[0]+' '+x[1],w.i===x[1])});
+ h+='</div><input type="text" data-w="i" placeholder="a new hat" value="'+esc(w.i)+'" autocomplete="off">';
+ h+='<div class="lbl" style="margin-top:10px">… because …<small>りゆう</small></div><div class="row">';
+ RS.forEach(function(x){h+=chip('wrs',x,x,w.r===x)});
+ h+='</div><input type="text" data-w="r" placeholder="I want to play with my friends" value="'+esc(w.r)+'" autocomplete="off">';
+ h+='<div class="sent'+(wsen(S.wi)?' ok':'')+'" id="pv-w">'+esc(wsen(S.wi))+'</div>';
+ return h+'<button class="sm" data-a="sayw" data-v="">🔊 きく</button><div class="ex">れい: I would like a robot because it is fun. ／ because のあとに、じぶんの文をつづけてもOK！</div>';
+}
+function ok(){var s=S.step,i;if(s===0)return F.name.tx.trim()&&F.place.tx.trim()&&S.age&&F.hobby.tx.trim();
+ if(s===1)return F.y1.tx.trim()&&F.y2.tx.trim();if(s===2)return F.pr.tx.trim();
+ if(s===3)return wsen(0)&&wsen(1);if(s===4)return F.nx.tx.trim()&&F.q.tx.trim();if(s===5)return F.cap.tx.trim();
+ return F.th.tx.trim()&&S.close}
+function paras(){
+ var P=[];
+ P.push('Hello! My name is '+clean(F.name.tx)+'. I am '+S.age+' years old. I live in '+clean(F.place.tx)+'. '+[sen('hobby'),sen('food')].filter(Boolean).join(' '));
+ P.push([sen('y1'),sen('y2'),sen('y3')].filter(Boolean).join(' '));
+ P.push([sen('pr'),sen('pr2')].filter(Boolean).join(' '));
+ return P;
+}
+function full(){
+ var t=['Dear Santa,'].concat(paras()),w=[0,1,2].map(wsen).filter(Boolean);
+ t.push('For Christmas, '+w.join(' '));t.push(sen('nx')+' I have a question for you. '+sen('q')+' '+sen('q2'));t.push(sen('th')+' '+S.close+' Love, '+clean(F.name.tx)+'. '+sen('ps'));
+ return t.join(' ');
+}
+function card(){
+ var P=paras(),w=[0,1,2].map(wsen).filter(Boolean);
+ var wl='<ol style="margin:4px 0;padding-left:24px;font-size:19px">'+w.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ol>';
+ return '<div class="card"><div class="inner"><div class="dear"><span>Dear Santa,</span><span>🎅</span></div>'+
+ P.map(function(x){return '<p>'+esc(x)+'</p>'}).join('')+
+ '<div class="two"><div><p>For Christmas, I would really like:</p>'+wl+'<p>'+esc(sen('nx'))+'</p><p>I have a question for you. '+esc(sen('q'))+' '+esc(sen('q2'))+'</p></div>'+
+ '<div class="pic"><img src="'+S.img+'" alt="my drawing">'+esc(sen('cap'))+'</div></div>'+
+ '<p>'+esc(sen('th'))+' '+esc(S.close)+'</p><p style="font-size:26px">Love, <b>'+esc(clean(F.name.tx))+'</b> 🦌🎁</p>'+(sen('ps')?'<p>'+esc(sen('ps'))+'</p>':'')+'</div></div>';
+}
+function draw(){
+ document.getElementById('dots').innerHTML=ST.map(function(s,i){return '<div class="dot'+(i<S.step?' on':'')+(i===S.step?' now':'')+'">'+(i+1)+'</div>'}).join('');
+ var s=ST[S.step],h='<div class="panel"><h2>'+(S.step+1)+'. '+s[0]+'</h2>';
+ if(S.step===0)h+='<p class="hint">ワクの文のあとに、じぶんの英語をつけたそう。ピリオドは自動でつくよ。</p>';
+ if(S.step===1)h+='<p class="hint">過去のこと（〜した）は、enjoyed / went / made のように言うよ。</p>';
+ if(S.step===3)h+='<p class="hint">ほしいものを2つ（できれば3つ）。ぜんぶ because のりゆうつき！</p>';
+ if(S.step===3)h+=wishUI();else if(S.step===7)h+=gameHTML();
+ else if(S.step===5){
+  h+='<p class="hint">サンタさんへのえをかいて、せつめいの文をつけよう。</p><div class="row" style="align-items:center">';
+  ['#d8322f','#1f7a4d','#2d6fd6','#f2b705','#8a5a2b','#222222','#ffffff'].forEach(function(c){h+='<button class="tool'+(S.tool==='pen'&&S.pen===c?' on':'')+'" data-a="pen" data-v="'+c+'" style="background:'+c+'">'+(c==='#ffffff'?'🧽':'')+'</button>'});
+  ['⭐','🎄','🎁','⛄','❤️','🦌'].forEach(function(x){h+='<button class="tool'+(S.tool==='stamp'&&S.stamp===x?' on':'')+'" data-a="stamp" data-v="'+x+'">'+x+'</button>'});
+  h+='</div><div class="cvbox" id="cvw"></div><div class="row"><button class="btn alt" data-a="undo" data-v="">↩ もどす</button><button class="btn alt" data-a="clear" data-v="">🗑 ぜんぶけす</button></div>'+field('cap');
+ } else if(S.step===6){
+  S.img=cv.toDataURL('image/png');
+  h+=field('th')+field('ps')+'<div class="fb"><div class="lbl">さいごのあいさつ</div><div class="row">'+CLOSE.map(function(c){return chip('close',c,c,S.close===c)}).join('')+'</div></div>';
+  if(ok())h+='</div><div style="height:12px"></div>'+card()+'<div class="panel nonprint" style="margin-top:12px"><div class="row"><button class="btn alt" data-a="sayall" data-v="">🔊 ぜんぶよむ</button><button class="btn" data-a="game" data-v="">🎮 おたのしみゲーム</button></div><ul class="chk"><li>☐ 文の はじめは大文字？ I はいつも大文字！</li><li>☐ 声に出して読んで、つっかえない？</li><li>☐ 先生に1文だけ、じぶんの言葉で説明できる？</li></ul><p class="hint">📸 スクリーンショット、またはページの Export → PDF でほぞんできるよ。</p></div><div class="panel" style="display:none">';
+ } else s[2].forEach(function(k){h+=field(k)});
+ h+='</div><div class="nav nonprint"><button class="btn alt" data-a="back" data-v=""'+(S.step===0?' disabled':'')+'>← もどる</button>'+(S.step<6?'<button class="btn" data-a="next" data-v=""'+(ok()?'':' disabled')+'>つぎへ →</button>':'<button class="btn" data-a="restart" data-v="">🔄 はじめから</button>')+'</div>';
+ document.getElementById('app').innerHTML=h;
+ if(S.step===5)document.getElementById('cvw').appendChild(cv);
+ window.scrollTo(0,0);
+}
+function keep(){var sc=window.scrollY;draw();window.scrollTo(0,sc)}
+document.getElementById('app').addEventListener('input',function(e){
+ var t=e.target,k=t.dataset.k,n;
+ if(k){F[k].tx=t.value;if(k==='age'){S.age=t.value.trim();document.querySelectorAll('[data-a=age]').forEach(function(c){c.classList.toggle('on',c.dataset.v==S.age)})}var pv=document.getElementById('pv-'+k);if(pv){pv.textContent=sen(k);pv.className='sent'+(sen(k)?' ok':'')}}
+ else if(t.dataset.g){G.val=t.value;return}else if(t.dataset.w){S.w[S.wi][t.dataset.w]=t.value;var p=document.getElementById('pv-w');p.textContent=wsen(S.wi);p.className='sent'+(wsen(S.wi)?' ok':'')}
+ else return;
+ n=document.querySelector('[data-a=next]');if(n)n.disabled=!ok();
+});
+document.getElementById('app').addEventListener('click',function(e){
+ var b=e.target.closest('[data-a]');if(!b)return;var a=b.dataset.a,v=b.dataset.v;
+ if(a.indexOf('fr:')===0){F[a.slice(3)].fr=v}
+ else if(a==='age')S.age=v;else if(a==='close')S.close=v;else if(a==='wi')S.wi=+v;
+ else if(a==='wit')S.w[S.wi].i=v;else if(a==='wrs')S.w[S.wi].r=v;
+ else if(a==='ex')S.ex[v]=!S.ex[v];
+ else if(a==='sayf'){say(sen(v));return}else if(a==='sayw'){say(wsen(S.wi));return}else if(a==='sayall'){say(full());return}
+ else if(a==='pen'){S.pen=v;S.tool='pen'}else if(a==='stamp'){S.stamp=v;S.tool='stamp'}
+ else if(a==='game'){S.step=7}else if(a==='gstart'){gstart(v)}else if(a==='gsay'){say(G.q[1]);return}else if(a==='gpick'){if(G.fb)return;gans(v===G.q[1])}else if(a==='gcheck'){if(G.fb)return;gans(G.val.toLowerCase().replace(/^(a|an|the) /,'').trim()===G.q[1])}else if(a==='gnext'){G.n++;if(G.n<8){gset();if(G.m==='tap')say(G.q[1])}}else if(a==='gmenu'){G.run=0}else if(a==='ghint'){G.hint=1;say(G.q[1])}
+ else if(a==='undo'){var h=hist.pop();if(h)cx.putImageData(h,0,0);return}
+ else if(a==='clear'){snap();cx.fillStyle='#fff';cx.fillRect(0,0,640,440);return}
+ else if(a==='next'){if(ok())S.step++}else if(a==='back')S.step=Math.max(0,S.step-1);
+ else if(a==='restart'){S.step=0;S.age='';S.close='';S.wi=0;S.ex={};S.w=[{i:'',r:''},{i:'',r:''},{i:'',r:''}];Object.keys(F).forEach(function(k){F[k].tx=''});cx.fillStyle='#fff';cx.fillRect(0,0,640,440);hist=[]}
+ if(a==='next'||a==='back'||a==='restart'||a==='game')draw();else keep();
+});
+var GW=[['🎅','santa'],['🎄','tree'],['🎁','present'],['⛄','snowman'],['🦌','reindeer'],['⭐','star'],['🔔','bell'],['🧦','sock'],['🍪','cookie'],['🕯️','candle'],['❄️','snow'],['🛷','sled'],['🧸','teddy bear'],['🤖','robot']];
+var G={m:'tap',n:0,s:0,q:null,ch:[],fb:'',val:'',run:0,qs:[]};
+function sh(a){return a.sort(function(){return Math.random()-.5})}
+function gset(){G.q=G.qs[G.n];G.fb='';G.val='';G.hint=0;G.ch=sh([G.q].concat(sh(GW.filter(function(x){return x!==G.q})).slice(0,3)))}
+function gstart(m){G.m=m;G.n=0;G.s=0;G.run=1;G.qs=sh(GW.slice()).slice(0,8);gset();if(m==='tap')say(G.q[1])}
+function gans(c){G.fb=c?'⭕ Great!':'❌ Answer: '+G.q[1];if(c)G.s++;keep()}
+function gameHTML(){
+ var h='<p class="hint">サンタさんからのボーナス！クリスマスのたんごであそぼう。</p>';
+ if(!G.run)return h+'<div class="row"><button class="chip" style="flex:1;min-width:220px;font-size:22px" data-a="gstart" data-v="tap">👂 きいてえらぶ<small>英語をきいて、あう絵をタップ</small></button><button class="chip" style="flex:1;min-width:220px;font-size:22px" data-a="gstart" data-v="type">⌨️ みてうつ<small>絵を見て、英語のたんごをうつ</small></button></div>';
+ if(G.n>=8){var st=G.s>=7?3:G.s>=4?2:1;return h+'<div class="sent" style="font-size:28px;text-align:center">'+'⭐'.repeat(st)+' '+G.s+' / 8</div><div class="row"><button class="btn" data-a="gstart" data-v="'+G.m+'">もういちど</button><button class="btn alt" data-a="gmenu" data-v="">モードをえらぶ</button></div>'}
+ h+='<div class="lbl">Question '+(G.n+1)+' / 8　　⭐ '+G.s+'</div>';
+ if(G.m==='tap')h+='<div class="row"><button class="btn alt" data-a="gsay" data-v="">🔊 もういちどきく</button></div><div class="row">'+G.ch.map(function(x){return '<button class="chip" style="font-size:48px;min-width:110px;text-align:center" data-a="gpick" data-v="'+x[1]+'">'+x[0]+'</button>'}).join('')+'</div>';
+ else h+='<div style="font-size:90px;text-align:center">'+G.q[0]+'</div><input type="text" data-g="1" placeholder="English" value="'+esc(G.val)+'" autocapitalize="off" autocomplete="off"><div class="row"><button class="btn" data-a="gcheck" data-v="">こたえあわせ</button><button class="btn alt" data-a="ghint" data-v="">💡 れい</button></div>'+(G.hint?'<div class="ex" style="font-size:28px">れい：<b>'+G.q[1]+'</b>　← これをまねしてうとう！</div>':'');
+ if(G.fb)h+='<div class="sent ok" style="font-size:24px">'+G.fb+' '+G.q[0]+' '+G.q[1]+'</div><div class="row"><button class="btn" data-a="gnext" data-v="">つぎへ →</button></div>';
+ return h}
+draw();
+</script>
+</body>
+</html>
